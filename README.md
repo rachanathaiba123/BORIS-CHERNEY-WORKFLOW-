@@ -56,6 +56,8 @@ tests/run-tests.sh         conformance suite (gate, adapters, detection, hooks, 
 .claude/hooks/             policy-guard.sh (PreToolUse deny) + stop-verify.sh (Stop gate)
 .agents/                   safety-policy, budgets, flake-quarantine, prompting, routines
 .gemini/settings.json      Gemini CLI context.fileName → AGENTS.md
+.qwen/settings.json        Qwen Code context.fileName → AGENTS.md
+.aider.conf.yml            Aider read: AGENTS.md
 .cursor/rules/             Cursor adapter (alwaysApply)
 .github/copilot-instructions.md  Copilot adapter
 examples/ci-verify.yml     CI template running the same gate
@@ -114,3 +116,7 @@ if you want your own authorship.
 - `sentry-errors` requires a human-configured Sentry integration; it stops and reports if absent.
 - Worktree isolation uses the documented `isolation: worktree` subagent frontmatter field, with
   `maxTurns` budgets; settings-level hooks apply inside sub-agents too.
+- Universal across harnesses: Codex/opencode read AGENTS.md natively; Gemini CLI and Qwen Code
+  via `settings.json` `context.fileName`; Aider via `.aider.conf.yml`. Chat-only UIs need the
+  file pasted/attached and cannot run the gate (no shell). The universal enforcement floor is
+  `verify.sh` + the CI required check + the ruleset — hooks are Claude Code enhancements.
