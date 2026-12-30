@@ -15,6 +15,9 @@ harness and the platform wherever the tool supports it, not only in prose.
 4. **Append-only memory.** §9 grows by one-line rules; detail lives in `.agents/` files so the
    root stays within its per-turn token budget (~2.4k tokens).
 5. **Evidence over self-report.** The gate emits machine-checkable artifacts; reports link them.
+6. **Universal floor, local enhancements.** The gate + CI required check + ruleset enforce for
+   any shell-capable harness; hooks and subagent frontmatter are Claude Code enhancements,
+   emulated elsewhere (§10). Chat-only UIs degrade to prose and cannot run the gate.
 
 ## 2. Layer diagram
 
@@ -110,6 +113,8 @@ integration via `.gemini/settings.json` `context.fileName`).
 |---|---|---|
 | Claude Code | `CLAUDE.md` → `@AGENTS.md` | native import; skills/agents/commands/hooks in `.claude/` |
 | Gemini CLI | `GEMINI.md` + `.gemini/settings.json` | `context.fileName: AGENTS.md` (documented) |
+| Qwen Code | `.qwen/settings.json` | `context.fileName: AGENTS.md` (QwenLM/qwen-code#504) |
+| Aider | `.aider.conf.yml` | `read: AGENTS.md` (agents.md FAQ) |
 | Cursor | `.cursor/rules/agents-workflow.mdc` | `alwaysApply` pointer; reads AGENTS.md natively too |
 | Copilot | `.github/copilot-instructions.md` | pointer + key rules (no import support) |
 | Codex / opencode / goose / Amp / Devin / Zed / Aider / Windsurf / Junie / … | `AGENTS.md` | native per agents.md ecosystem list |
