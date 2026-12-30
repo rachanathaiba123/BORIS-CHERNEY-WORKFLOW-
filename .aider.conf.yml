@@ -1,0 +1,2 @@
+# Aider: load the canonical agent instructions (documented in the agents.md FAQ).
+read: AGENTS.md
