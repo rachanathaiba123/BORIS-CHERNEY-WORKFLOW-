@@ -1,0 +1,21 @@
+# Example CI workflow — copy to .github/workflows/verify.yml and adapt.
+# Runs the same verification gate as the agents (AGENTS.md §4), so local and CI agree.
+# NOTE: add the dependency-install steps for your stack before enabling; this template
+# intentionally does not guess them. For §11 scheduled maintenance, add a `schedule:`
+# trigger and run your agent prompt in a separate job with the required secrets.
+name: verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # - uses: actions/setup-node@v4   # or setup-python / dtolnay/rust-toolchain / setup-go
+      #   with: { node-version: 22 }
+      # - run: npm ci                   # install dependencies for your stack
+      - name: Verification gate (AGENTS.md §4)
+        run: bash scripts/verify.sh

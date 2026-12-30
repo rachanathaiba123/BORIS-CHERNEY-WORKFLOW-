@@ -1,0 +1,15 @@
+name: verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test dependencies
+        run: python3 -m pip install pyyaml
+      - name: Conformance suite (gate, adapters, detection, hooks, evidence)
+        run: bash tests/run-tests.sh

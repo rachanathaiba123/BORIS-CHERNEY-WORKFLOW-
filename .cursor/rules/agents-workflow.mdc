@@ -1,0 +1,12 @@
+---
+description: Canonical autonomous delivery workflow (AGENTS.md)
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repository root literally. Non-negotiables:
+
+- Plan first for any multi-file / API / PR change; write the plan to a file before editing if your tool has no plan mode (AGENTS.md §2, §10).
+- Verify by running `bash scripts/verify.sh` before claiming done; iterate until it passes (AGENTS.md §4).
+- Quote the AGENTS.md §5 Definition-of-Done checklist in your final message.
+- Delegate self-contained side work to separate sessions, one per `git worktree` (AGENTS.md §6, §10).
+- No unrequested refactors; append every correction as one rule to AGENTS.md §9.
