@@ -211,7 +211,7 @@ This file uses abstract capabilities. Map them to your tool:
 | Scheduled maintenance | Routines | CI cron job running the same prompt |
 | Harness enforcement (§0.7, §4) | `PreToolUse` policy hook + `Stop` verify hook in `.claude/settings.json` | CI required status check + branch protection/ruleset |
 
-Gemini CLI: also point at AGENTS.md via `.gemini/settings.json` → `{"context":{"fileName":"AGENTS.md"}}` (documented integration).
+Other harnesses: Codex and opencode read AGENTS.md natively; Gemini CLI via `.gemini/settings.json` and Qwen Code via `.qwen/settings.json` (`{"context":{"fileName":"AGENTS.md"}}`); Aider via `.aider.conf.yml` (`read: AGENTS.md`). Capability parity is not guaranteed — the gate + CI are the universal floor.
 
 **If a capability does not exist in your tool, emulate it with a file or a script and note the substitution in your report.**
 
@@ -246,5 +246,6 @@ Complete once, per project:
 - [ ] Branch protection/ruleset requires the `verify` check on PRs; force-push blocked
 - [ ] Auto mode runs inside a sandbox; `.agents/safety-policy.md` filled
 - [ ] Budgets set in `.agents/budgets.md`; flake quarantine initialized
+- [ ] Optional machine-global defaults: user-level imports (`~/.claude/CLAUDE.md`, `~/.qwen/QWEN.md`, `~/.gemini/GEMINI.md` → `@AGENTS.md`)
 
 Local execution is reserved only for tasks that must touch your machine — network debugging, disk cleanup, hardware. Everything else runs in the cloud.
