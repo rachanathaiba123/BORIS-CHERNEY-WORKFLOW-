@@ -27,6 +27,7 @@ for f in AGENTS.md CLAUDE.md GEMINI.md README.md docs/ARCHITECTURE.md \
          .claude/settings.json .claude/hooks/policy-guard.sh .claude/hooks/stop-verify.sh \
          .agents/safety-policy.md .agents/budgets.md .agents/flake-quarantine.md \
          .agents/prompting.md .agents/routines.md .gemini/settings.json \
+         .qwen/settings.json .aider.conf.yml \
          .cursor/rules/agents-workflow.mdc .github/copilot-instructions.md \
          examples/ci-verify.yml prompts/README.md; do
   [[ -s "$ROOT/$f" ]]; check "S1 exists+nonempty: $f" 0 $?
@@ -63,9 +64,12 @@ s = json.load(open(os.path.join(root, ".claude/settings.json")))
 assert "PreToolUse" in s["hooks"] and "Stop" in s["hooks"]
 g = json.load(open(os.path.join(root, ".gemini/settings.json")))
 assert g["context"]["fileName"] == "AGENTS.md"
+q = json.load(open(os.path.join(root, ".qwen/settings.json")))
+assert q["context"]["fileName"] == "AGENTS.md"
 PY
-  check "S2 settings JSON valid (hooks + gemini context)" 0 $?
+  check "S2 settings JSON valid (hooks + gemini + qwen context)" 0 $?
 fi
+grep -q "^read: AGENTS.md$" "$ROOT/.aider.conf.yml"; check "S2 aider reads AGENTS.md" 0 $?
 words=$(wc -w < "$ROOT/AGENTS.md")
 [[ "$words" -le 1900 ]]; check "S2 AGENTS.md word budget (~2.5k tokens): $words words" 0 $?
 if command -v python3 >/dev/null 2>&1 && python3 -c "import yaml" 2>/dev/null; then
@@ -75,6 +79,8 @@ if command -v python3 >/dev/null 2>&1 && python3 -c "import yaml" 2>/dev/null; t
   python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" "$tmp" 2>/dev/null
   check "S2 mdc frontmatter parses as YAML" 0 $?
   rm -f "$tmp"
+  python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" "$ROOT/.aider.conf.yml" 2>/dev/null
+  check "S2 aider conf parses as YAML" 0 $?
 else
   echo "note: python3+PyYAML unavailable; skipped YAML parse checks"
 fi
